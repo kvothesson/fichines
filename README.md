@@ -35,7 +35,7 @@ Lo que la fórmula no cubre: los juegos gratis (Steam no cuenta sus reseñas com
 
 ## Métricas
 
-La página cuenta, sin cookies ni datos personales, cuántas veces se abre cada sobre, se mira cada tráiler y se sale a ver cada juego a Steam. El código está en `metricas/`. `pulso.py` anota una vez por semana cuántas reseñas tiene cada juego, para ver si después de la entrega los premiados crecen más rápido que el resto.
+La página cuenta, sin cookies ni datos personales, cuántas veces se abre cada sobre, se mira cada tráiler y se sale a ver cada juego a Steam. El código está en `metricas/`.
 
 Los enlaces a Steam llevan `utm_source=fichines`: si sos de un estudio, en tu panel de Steamworks podés ver cuánta gente te llegó desde acá.
 
