@@ -1,0 +1,350 @@
+[
+ {
+  "nombre": "Juego del año",
+  "regla": "Los de mayor puntaje entre los que tienen 30 o más reseñas válidas.",
+  "ternados": [
+   {
+    "appid": 5365570,
+    "nombre": "MATE, This Place is a MESS!",
+    "estudio": "Nappa Studio, Unicornio",
+    "puntaje": 98.2,
+    "pct": 99.7,
+    "validas": 313,
+    "horas_mediana": 7.3
+   },
+   {
+    "appid": 3887470,
+    "nombre": "Maid Cafe Coop",
+    "estudio": "Aranclanos",
+    "puntaje": 96.1,
+    "pct": 99.3,
+    "validas": 143,
+    "horas_mediana": 7.0
+   },
+   {
+    "appid": 3213800,
+    "nombre": "MultiEnding Heroes",
+    "estudio": "NicoDiti",
+    "puntaje": 95.7,
+    "pct": 100.0,
+    "validas": 86,
+    "horas_mediana": 9.7
+   },
+   {
+    "appid": 1589570,
+    "nombre": "Dunjungle",
+    "estudio": "Bruno Bombardi",
+    "puntaje": 95.1,
+    "pct": 96.7,
+    "validas": 696,
+    "horas_mediana": 8.3
+   },
+   {
+    "appid": 3215230,
+    "nombre": "Go Slimey Go!",
+    "estudio": "Tembac, Chabbie, Joacoyco, Toni Leys",
+    "puntaje": 95.1,
+    "pct": 99.1,
+    "validas": 111,
+    "horas_mediana": 4.6
+   }
+  ]
+ },
+ {
+  "nombre": "Joya escondida",
+  "regla": "Mayor puntaje entre los que tienen de 10 a 29 reseñas: poca gente los jugó, casi todos los recomiendan.",
+  "ternados": [
+   {
+    "appid": 3529090,
+    "nombre": "Astra Bestiary",
+    "estudio": "Bicho Feo",
+    "puntaje": 82.3,
+    "pct": 96.4,
+    "validas": 28,
+    "horas_mediana": 10.8
+   },
+   {
+    "appid": 3164070,
+    "nombre": "Bros Survivors",
+    "estudio": "Brotime Games",
+    "puntaje": 81.6,
+    "pct": 100.0,
+    "validas": 17,
+    "horas_mediana": 0.7
+   },
+   {
+    "appid": 4316280,
+    "nombre": "APPLECALYPSE",
+    "estudio": "Pupicrap",
+    "puntaje": 79.0,
+    "pct": 95.7,
+    "validas": 23,
+    "horas_mediana": 2.6
+   }
+  ]
+ },
+ {
+  "nombre": "Mejor debut",
+  "regla": "Mayor puntaje entre los primeros juegos de un estudio: ninguno de sus autores tenía otro juego en Steam.",
+  "ternados": [
+   {
+    "appid": 3887470,
+    "nombre": "Maid Cafe Coop",
+    "estudio": "Aranclanos",
+    "puntaje": 96.1,
+    "pct": 99.3,
+    "validas": 143,
+    "horas_mediana": 7.0
+   },
+   {
+    "appid": 3275210,
+    "nombre": "Pionero Capital",
+    "estudio": "Metamodernity Games",
+    "puntaje": 93.7,
+    "pct": 96.7,
+    "validas": 246,
+    "horas_mediana": 21.6
+   },
+   {
+    "appid": 4560660,
+    "nombre": "Eslabong",
+    "estudio": "shirowita",
+    "puntaje": 93.3,
+    "pct": 94.4,
+    "validas": 1959,
+    "horas_mediana": 33.6
+   }
+  ]
+ },
+ {
+  "nombre": "Mejor terror",
+  "regla": "Mayor puntaje entre los que tienen Terror entre sus 5 etiquetas más votadas en Steam.",
+  "ternados": [
+   {
+    "appid": 2121510,
+    "nombre": "Tenebris Somnia",
+    "estudio": "Andrés Borghi, Saibot Studios",
+    "puntaje": 94.5,
+    "pct": 95.5,
+    "validas": 2271,
+    "horas_mediana": 9.6
+   },
+   {
+    "appid": 3987420,
+    "nombre": "Buenos Aires Mirror Line",
+    "estudio": "Luka Hizo Algo, Rafael Di Carlo",
+    "puntaje": 90.3,
+    "pct": 96.1,
+    "validas": 102,
+    "horas_mediana": 1.8
+   },
+   {
+    "appid": 4568220,
+    "nombre": "Panchofobia",
+    "estudio": "Bajonero Noctambulo",
+    "puntaje": 89.9,
+    "pct": 98.1,
+    "validas": 52,
+    "horas_mediana": 2.4
+   }
+  ]
+ },
+ {
+  "nombre": "Mejor aventura",
+  "regla": "Mayor puntaje entre los que Steam clasifica como Aventura.",
+  "ternados": [
+   {
+    "appid": 3213800,
+    "nombre": "MultiEnding Heroes",
+    "estudio": "NicoDiti",
+    "puntaje": 95.7,
+    "pct": 100.0,
+    "validas": 86,
+    "horas_mediana": 9.7
+   },
+   {
+    "appid": 1589570,
+    "nombre": "Dunjungle",
+    "estudio": "Bruno Bombardi",
+    "puntaje": 95.1,
+    "pct": 96.7,
+    "validas": 696,
+    "horas_mediana": 8.3
+   },
+   {
+    "appid": 3215230,
+    "nombre": "Go Slimey Go!",
+    "estudio": "Tembac, Chabbie, Joacoyco, Toni Leys",
+    "puntaje": 95.1,
+    "pct": 99.1,
+    "validas": 111,
+    "horas_mediana": 4.6
+   }
+  ]
+ },
+ {
+  "nombre": "Mejor simulación",
+  "regla": "Mayor puntaje entre los que Steam clasifica como Simulación.",
+  "ternados": [
+   {
+    "appid": 3275210,
+    "nombre": "Pionero Capital",
+    "estudio": "Metamodernity Games",
+    "puntaje": 93.7,
+    "pct": 96.7,
+    "validas": 246,
+    "horas_mediana": 21.6
+   },
+   {
+    "appid": 4560660,
+    "nombre": "Eslabong",
+    "estudio": "shirowita",
+    "puntaje": 93.3,
+    "pct": 94.4,
+    "validas": 1959,
+    "horas_mediana": 33.6
+   },
+   {
+    "appid": 4622330,
+    "nombre": "CD Market - Music Label Sim",
+    "estudio": "Lost Star Games",
+    "puntaje": 92.0,
+    "pct": 96.5,
+    "validas": 141,
+    "horas_mediana": 25.9
+   }
+  ]
+ },
+ {
+  "nombre": "Mejor rol",
+  "regla": "Mayor puntaje entre los que Steam clasifica como Rol.",
+  "ternados": [
+   {
+    "appid": 2276040,
+    "nombre": "FROGGONIT",
+    "estudio": "Fuz Games",
+    "puntaje": 92.6,
+    "pct": 100.0,
+    "validas": 48,
+    "horas_mediana": 5.9
+   },
+   {
+    "appid": 2396200,
+    "nombre": "Letalis",
+    "estudio": "Monkiato",
+    "puntaje": 91.1,
+    "pct": 97.4,
+    "validas": 78,
+    "horas_mediana": 19.8
+   },
+   {
+    "appid": 4187700,
+    "nombre": "QSVT: ¡Que se vayan todos!",
+    "estudio": "Sendero tecnológico",
+    "puntaje": 80.6,
+    "pct": 89.5,
+    "validas": 76,
+    "horas_mediana": 6.5
+   }
+  ]
+ },
+ {
+  "nombre": "No lo podés soltar",
+  "regla": "Más horas jugadas (mediana de quienes reseñaron), con 80 puntos o más.",
+  "ternados": [
+   {
+    "appid": 4560660,
+    "nombre": "Eslabong",
+    "estudio": "shirowita",
+    "puntaje": 93.3,
+    "pct": 94.4,
+    "validas": 1959,
+    "horas_mediana": 33.6
+   },
+   {
+    "appid": 4622330,
+    "nombre": "CD Market - Music Label Sim",
+    "estudio": "Lost Star Games",
+    "puntaje": 92.0,
+    "pct": 96.5,
+    "validas": 141,
+    "horas_mediana": 25.9
+   },
+   {
+    "appid": 2396200,
+    "nombre": "Letalis",
+    "estudio": "Monkiato",
+    "puntaje": 91.1,
+    "pct": 97.4,
+    "validas": 78,
+    "horas_mediana": 19.8
+   }
+  ]
+ },
+ {
+  "nombre": "Cortito y al pie",
+  "regla": "Mayor puntaje entre los que se juegan en menos de 3 horas.",
+  "ternados": [
+   {
+    "appid": 4581930,
+    "nombre": "S.A.L.A.M.E.",
+    "estudio": "LTP Argentina",
+    "puntaje": 91.0,
+    "pct": 95.7,
+    "validas": 141,
+    "horas_mediana": 1.4
+   },
+   {
+    "appid": 3987420,
+    "nombre": "Buenos Aires Mirror Line",
+    "estudio": "Luka Hizo Algo, Rafael Di Carlo",
+    "puntaje": 90.3,
+    "pct": 96.1,
+    "validas": 102,
+    "horas_mediana": 1.8
+   },
+   {
+    "appid": 4568220,
+    "nombre": "Panchofobia",
+    "estudio": "Bajonero Noctambulo",
+    "puntaje": 89.9,
+    "pct": 98.1,
+    "validas": 52,
+    "horas_mediana": 2.4
+   }
+  ]
+ },
+ {
+  "nombre": "El más jugado",
+  "regla": "Más reseñas válidas de compradores, con 80 puntos o más.",
+  "ternados": [
+   {
+    "appid": 1589570,
+    "nombre": "Dunjungle",
+    "estudio": "Bruno Bombardi",
+    "puntaje": 95.1,
+    "pct": 96.7,
+    "validas": 696,
+    "horas_mediana": 8.3
+   },
+   {
+    "appid": 2895680,
+    "nombre": "Below, Rusted Gods",
+    "estudio": "FromSouthGames",
+    "puntaje": 83.3,
+    "pct": 86.9,
+    "validas": 413,
+    "horas_mediana": 3.3
+   },
+   {
+    "appid": 4505150,
+    "nombre": "THE WELL IS NOT EMPTY",
+    "estudio": "tweakEra",
+    "puntaje": 85.4,
+    "pct": 90.2,
+    "validas": 205,
+    "horas_mediana": 2.3
+   }
+  ]
+ }
+]

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es-AR" data-metricas="https://fichines-metricas.kvothesson.workers.dev"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los Fichines 2026 · premios a los videojuegos argentinos</title>
+<meta name="description" content="Premios a los videojuegos argentinos de 2026, sin propagandas ni jurado: 100 juegos, 10 ternas con tráiler y una fórmula abierta sobre reseñas de Steam.">
+<link rel="canonical" href="https://kvothesson.com/fichines/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Los Fichines">
+<meta property="og:title" content="Los Fichines 2026 · premios a los videojuegos argentinos"><meta property="og:description" content="Premios a los videojuegos argentinos de 2026, sin propagandas ni jurado: 100 juegos, 10 ternas con tráiler y una fórmula abierta sobre reseñas de Steam.">
+<meta property="og:url" content="https://kvothesson.com/fichines/"><meta property="og:image" content="https://kvothesson.com/fichines/tapa.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5 20.2 7.2v9.6L12 21.5l-8.2-4.7V7.2z' fill='%23ffb347'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%2304080d'/%3E%3C/svg%3E">
+<link rel="alternate" type="application/json" href="https://kvothesson.com/fichines/datos/ternas.json" title="Ternas y ganadores">
+<link rel="alternate" type="application/json" href="https://kvothesson.com/fichines/datos/ranking.json" title="Ranking completo">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="marca.css">
+<link rel="preconnect" href="https://video.akamai.steamstatic.com" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*{box-sizing:border-box}
+html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 15px/1.4 var(--font-sans)}
+button{font:inherit;color:inherit}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:var(--font-display);font-weight:800;line-height:1.05;margin:0}
+.kvo-firma{display:inline-flex;align-items:center;gap:var(--space-2);color:var(--muted);font:400 12px/1.45 var(--font-mono);text-decoration:none}
+.kvo-firma svg{width:16px;height:16px;flex:none}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Sin JavaScript la pagina es un documento comun: todo a la vista, con scroll. */
+.escena{padding:var(--space-4) var(--space-3);max-width:1240px;margin:0 auto}
+.tapa{text-align:center;padding-top:var(--space-5)}
+.tapa h1{font-size:clamp(44px,11vw,104px);letter-spacing:-2px}
+.tapa h1 span{color:var(--accent)}
+.tapa p{color:var(--muted);max-width:600px;margin:var(--space-3) auto 0;font-size:clamp(15px,2.2vw,18px)}
+.tapa .chapa{font:400 12px/1.45 var(--font-mono);border:1px solid var(--line);border-radius:var(--radius-full);padding:6px 16px;display:inline-block;margin-top:var(--space-4)}
+.paso{margin:0;color:var(--accent);font:400 12px/1.45 var(--font-mono);letter-spacing:2px;text-transform:uppercase}
+.terna h2{font-size:clamp(26px,4.4vw,40px)}
+.terna header p:last-child{margin:6px 0 0;color:var(--muted);font-size:clamp(13px,1.7vw,16px)}
+.cuerpo{padding:14px 0}
+.ternados{display:grid;gap:14px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.juego{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);overflow:hidden}
+.foto{position:relative;display:block;width:100%;aspect-ratio:460/215;padding:0;border:0;background:#000;cursor:pointer}
+.foto:focus-visible{outline-offset:-4px}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:8px;bottom:8px;background:#04080dd9;border-radius:var(--radius-full);padding:3px 10px;font-size:12px}
+.foto:hover .play{background:var(--accent);color:var(--on-accent)}
+.premio{position:absolute;top:8px;left:8px;margin:0;background:var(--accent);color:var(--on-accent);font:700 11px/1.45 var(--font-mono);border-radius:6px;padding:1px 8px;text-transform:uppercase;letter-spacing:1px;pointer-events:none}
+.juego:not(.gana) .premio{display:none}
+.ficha{padding:10px 14px 0}
+.ficha h3{margin:0;font-size:clamp(15px,1.5vw,19px);line-height:1.2}
+.estudio{margin:2px 0 0;color:var(--muted);font-size:13px}
+.steam{display:inline-block;padding:6px 0;font-size:13px;color:var(--muted);text-underline-offset:3px}
+.steam:hover{color:var(--accent)}
+.numeros{margin:auto 0 0;padding:4px 14px 12px}
+.numeros b{font:400 26px/1.2 var(--font-mono);color:var(--accent)}.numeros i{font-style:normal}
+.numeros span{display:block;color:var(--muted);font:400 12px/1.45 var(--font-mono)}
+.gana{border-color:var(--accent);outline:1px solid var(--accent)}
+.formula h2{font-size:clamp(24px,4vw,36px);margin-bottom:var(--space-2)}
+.formula p,.formula li{font-size:clamp(13px,1.6vw,16px);margin:6px 0}
+.formula ol{padding-left:20px;margin:4px 0}
+.formula .cierre{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);align-items:center;margin-top:var(--space-3)}
+.pie,.cine{display:none}
+
+/* Con JavaScript: una pantalla por parte, nada se desplaza. */
+.js,.js body{height:100%;overflow:hidden}
+.js .escena{position:fixed;inset:0 0 76px 0;display:none;flex-direction:column;padding:20px 24px 0}
+.js .escena.activa{display:flex;animation:entra .18s ease-out}
+@keyframes entra{from{opacity:0}}
+.js .tapa{justify-content:center;align-items:center}
+.js .terna.primera h2{color:var(--accent)}
+.js .cuerpo{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
+/* el ancho de las tarjetas se achica si la ventana es baja, para que entren sin scroll */
+.js .ternados{--alto:calc(100dvh - 430px);width:100%;
+  max-width:min(100%,max(calc(var(--n)*150px),calc(var(--n)*var(--alto)*2.14 + (var(--n) - 1)*14px)))}
+.js .terna:not(.abierta) .numeros{visibility:hidden}
+.js .terna:not(.abierta) .premio{display:none}
+.js .terna:not(.abierta) .gana{border-color:var(--line);outline:0}
+.js .abierta .juego:not(.gana) .foto img{opacity:.45}
+.js .formula{overflow:auto;justify-content:center}
+.js .pie{position:fixed;left:0;right:0;bottom:0;height:76px;display:flex;align-items:center;justify-content:center;gap:var(--space-2);padding:0 var(--space-3)}
+.pie button{min-height:48px;border-radius:var(--radius-full);padding:0 26px;font-size:16px;font-weight:600;cursor:pointer;border:1px solid var(--line-strong);background:none}
+#accion{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#atras{padding:0 18px}#atras[hidden]{display:none}
+/* Trailer en grande, encima de todo */
+.js .cine[open]{display:flex}
+.cine{flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:var(--space-3);border:0;background:#04080df2;color:var(--ink)}
+.cine::backdrop{background:#04080d}
+.cine video{width:min(1100px,100%);max-height:60dvh;aspect-ratio:16/9;background:#000;border-radius:var(--radius-s)}
+.cine h2{font-size:22px;text-align:center}.cine p{margin:0;color:var(--muted);font-size:13px;text-align:center}
+.cine .datos{font-family:var(--font-mono);font-size:12px}
+.cine:not(.revelado) .datos{visibility:hidden}
+.cine .steam{background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;text-decoration:none;border-radius:var(--radius-full);padding:12px 24px}
+.cine .cerrar{position:absolute;top:8px;right:8px;width:48px;height:48px;background:none;border:0;font-size:32px;line-height:1;cursor:pointer;border-radius:var(--radius-full)}
+
+@media(max-width:760px){
+  .ternados{grid-template-columns:1fr}
+  .js .escena{padding:14px 14px 0}
+  .js .cuerpo{padding:10px 0}
+  /* los renglones se reparten el alto libre, con un tope para que no queden estirados */
+  .js .ternados{--renglon:116px;gap:8px;max-width:100%;grid-auto-rows:minmax(0,1fr);height:min(100%,calc(var(--n)*var(--renglon)))}
+  .js .ternados.n3{--renglon:214px}
+  .js .juego{display:grid;grid-template-columns:36% minmax(0,1fr) auto;align-items:center;border-radius:12px}
+  .js .foto{aspect-ratio:auto;height:100%;min-height:56px}
+  .js .foto img{position:absolute;inset:0}
+  .js .play{font-size:0;padding:0;left:6px;bottom:6px}.js .play::before{content:"▶";font-size:11px;padding:3px 7px;display:block}
+  .js .premio{font-size:10px;top:5px;left:5px;padding:0 6px}
+  .js .ficha{padding:4px 10px}
+  .js .ficha h3{font-size:15px}.js .estudio{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .js .steam{padding:4px 0 2px}
+  .js .numeros{margin:0;padding:6px 10px 6px 0;text-align:right}
+  .js .numeros b{display:block;font-size:20px}.js .numeros i{font-size:11px;color:var(--muted)}.js .numeros span{display:none}
+  /* con tres ternados hay lugar: foto arriba a lo ancho, datos abajo */
+  .js .n3 .juego{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto}
+  .js .n3 .foto{grid-column:1/-1}
+  .js .n3 .ficha{padding:6px 12px}.js .n3 .ficha h3{font-size:17px}
+  .js .n3 .numeros{padding:6px 12px 6px 0}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Los Fichines 2026", "description": "Premios a los videojuegos argentinos de 2026, sin propagandas ni jurado: 100 juegos, 10 ternas con tráiler y una fórmula abierta sobre reseñas de Steam.", "url": "https://kvothesson.com/fichines/", "inLanguage": "es-AR", "datePublished": "2026-12-10", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Kvothesson", "url": "https://kvothesson.com/"}, "mainEntity": {"@type": "ItemList", "name": "Ganadores de Los Fichines 2026", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Juego del año: MATE, This Place is a MESS!", "item": {"@type": "VideoGame", "name": "MATE, This Place is a MESS!", "url": "https://store.steampowered.com/app/5365570", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5365570/5045bca95b8856af6788df93a78febcbf484b95e/header.jpg?t=1794610784", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "Nappa Studio"}, {"@type": "Organization", "name": "Unicornio"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: Juego del año"}}, {"@type": "ListItem", "position": 2, "name": "Joya escondida: Astra Bestiary", "item": {"@type": "VideoGame", "name": "Astra Bestiary", "url": "https://store.steampowered.com/app/3529090", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3529090/7073a54814c357cf42c389f812ff6455ba2f916a/header.jpg?t=1795691565", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "Bicho Feo"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: Joya escondida"}}, {"@type": "ListItem", "position": 3, "name": "Mejor debut: Maid Cafe Coop", "item": {"@type": "VideoGame", "name": "Maid Cafe Coop", "url": "https://store.steampowered.com/app/3887470", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3887470/639b8b2dd1890579edc9961ddbd470340854052d/header.jpg?t=1785258982", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "Aranclanos"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: Mejor debut"}}, {"@type": "ListItem", "position": 4, "name": "Mejor terror: Tenebris Somnia", "item": {"@type": "VideoGame", "name": "Tenebris Somnia", "url": "https://store.steampowered.com/app/2121510", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2121510/61f3fb4ddb5387876aa498f621386e1d4442c219/header.jpg?t=1795318091", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "Andrés Borghi"}, {"@type": "Organization", "name": "Saibot Studios"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: Mejor terror"}}, {"@type": "ListItem", "position": 5, "name": "Mejor aventura: MultiEnding Heroes", "item": {"@type": "VideoGame", "name": "MultiEnding Heroes", "url": "https://store.steampowered.com/app/3213800", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3213800/939f99dcfa3d70059abccd594c61b4fcaaa41105/header.jpg?t=1773241150", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "NicoDiti"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: Mejor aventura"}}, {"@type": "ListItem", "position": 6, "name": "Mejor simulación: Pionero Capital", "item": {"@type": "VideoGame", "name": "Pionero Capital", "url": "https://store.steampowered.com/app/3275210", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3275210/c4a0b91c0398e98e31bb3563d17165d079954a8d/header.jpg?t=1795324392", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "Metamodernity Games"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: Mejor simulación"}}, {"@type": "ListItem", "position": 7, "name": "Mejor rol: FROGGONIT", "item": {"@type": "VideoGame", "name": "FROGGONIT", "url": "https://store.steampowered.com/app/2276040", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2276040/e123a8891b0a50e5c53c58cb641dc0c96f8b0f04/header.jpg?t=1796691080", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "Fuz Games"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: Mejor rol"}}, {"@type": "ListItem", "position": 8, "name": "No lo podés soltar: Eslabong", "item": {"@type": "VideoGame", "name": "Eslabong", "url": "https://store.steampowered.com/app/4560660", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4560660/2f57705341159c9893b7626b1b9c55fa0562d4ed/header.jpg?t=1796425976", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "shirowita"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: No lo podés soltar"}}, {"@type": "ListItem", "position": 9, "name": "Cortito y al pie: S.A.L.A.M.E.", "item": {"@type": "VideoGame", "name": "S.A.L.A.M.E.", "url": "https://store.steampowered.com/app/4581930", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4581930/352c18ad81b7d7b3d8a15b3c5fa41f76f0a23c16/header.jpg?t=1780959219", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "LTP Argentina"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: Cortito y al pie"}}, {"@type": "ListItem", "position": 10, "name": "El más jugado: Dunjungle", "item": {"@type": "VideoGame", "name": "Dunjungle", "url": "https://store.steampowered.com/app/1589570", "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1589570/header.jpg?t=1796913306", "gamePlatform": "PC", "author": [{"@type": "Organization", "name": "Bruno Bombardi"}], "countryOfOrigin": {"@type": "Country", "name": "Argentina"}, "award": "Los Fichines 2026: El más jugado"}}]}}</script></head><body data-pagina="entrega">
+<main>
+<section class="escena tapa" aria-labelledby="t0">
+  <h1 id="t0">Los <span>Fichines</span> 2026</h1>
+  <p>Los premios a los videojuegos argentinos del año. Acá lo único que se muestra son los juegos: cada ternado con su tráiler.</p>
+  <p class="chapa">100 juegos compiten · 0 propagandas · fórmula abierta</p>
+</section>
+<section class="escena terna primera" aria-labelledby="t1" data-sobre="1">
+  <header><p class="paso">Sobre 1 de 10</p><h2 id="t1">Juego del año</h2><p>Los de mayor puntaje entre los que tienen 30 o más reseñas válidas.</p></header>
+  <div class="cuerpo"><div class="ternados n5" style="--n:5"><article class="juego" data-appid="1589570" data-nombre="Dunjungle" data-estudio="Bruno Bombardi"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/1589570/1085903551/62971ac76bd3240bdaf480358c34277da60fb055/1765387421/hls_264_master.m3u8?t=1765388351" data-detalle="95,1 puntos · 96,7 % positivas · 696 reseñas · 8,3 h" data-anuncio="Dunjungle, 95,1 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Dunjungle"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1589570/header.jpg?t=1796913306" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Dunjungle</h3><p class="estudio">Bruno Bombardi</p>
+    <a class="steam" href="https://store.steampowered.com/app/1589570?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Dunjungle en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>95,1</b> <i>puntos</i><span>96,7 % positivas · 696 reseñas · 8,3 h</span></p>
+</article>
+<article class="juego" data-appid="3215230" data-nombre="Go Slimey Go!" data-estudio="Tembac, Chabbie, Joacoyco, Toni Leys"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3215230/91665924/abd42f848bd30c2ec33c57dff8414ff6c0475307/1790703229/hls_264_master.m3u8?t=1790703933" data-detalle="95,1 puntos · 99,1 % positivas · 111 reseñas · 4,6 h" data-anuncio="Go Slimey Go!, 95,1 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Go Slimey Go!"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3215230/849a8150a1755df97843c023a6b2500f03a9679c/header.jpg?t=1796938604" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Go Slimey Go!</h3><p class="estudio">Tembac, Chabbie, Joacoyco, Toni Leys</p>
+    <a class="steam" href="https://store.steampowered.com/app/3215230?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Go Slimey Go! en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>95,1</b> <i>puntos</i><span>99,1 % positivas · 111 reseñas · 4,6 h</span></p>
+</article>
+<article class="juego" data-appid="3887470" data-nombre="Maid Cafe Coop" data-estudio="Aranclanos"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3887470/1302682988/a0d4a463d0a85a1b2dd78562eb87576e24b9b2b0/1785255776/hls_264_master.m3u8?t=1785258981" data-detalle="96,1 puntos · 99,3 % positivas · 143 reseñas · 7,0 h" data-anuncio="Maid Cafe Coop, 96,1 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Maid Cafe Coop"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3887470/639b8b2dd1890579edc9961ddbd470340854052d/header.jpg?t=1785258982" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Maid Cafe Coop</h3><p class="estudio">Aranclanos</p>
+    <a class="steam" href="https://store.steampowered.com/app/3887470?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Maid Cafe Coop en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>96,1</b> <i>puntos</i><span>99,3 % positivas · 143 reseñas · 7,0 h</span></p>
+</article>
+<article class="juego gana" data-appid="5365570" data-nombre="MATE, This Place is a MESS!" data-estudio="Nappa Studio, Unicornio"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/5365570/1325565109/3bcd1a5a4857e72ed024e14d5ca10ec9fed43ef4/1793328590/hls_264_master.m3u8?t=1793397107" data-detalle="98,2 puntos · 99,7 % positivas · 313 reseñas · 7,3 h" data-anuncio="MATE, This Place is a MESS!, 98,2 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de MATE, This Place is a MESS!"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5365570/5045bca95b8856af6788df93a78febcbf484b95e/header.jpg?t=1794610784" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>MATE, This Place is a MESS!</h3><p class="estudio">Nappa Studio, Unicornio</p>
+    <a class="steam" href="https://store.steampowered.com/app/5365570?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver MATE, This Place is a MESS! en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>98,2</b> <i>puntos</i><span>99,7 % positivas · 313 reseñas · 7,3 h</span></p>
+</article>
+<article class="juego" data-appid="3213800" data-nombre="MultiEnding Heroes" data-estudio="NicoDiti"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3213800/1207050676/6879ce1e48ef5f71771633f0cd1791f3124166ec/1768432623/hls_264_master.m3u8?t=1768453604" data-detalle="95,7 puntos · 100,0 % positivas · 86 reseñas · 9,7 h" data-anuncio="MultiEnding Heroes, 95,7 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de MultiEnding Heroes"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3213800/939f99dcfa3d70059abccd594c61b4fcaaa41105/header.jpg?t=1773241150" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>MultiEnding Heroes</h3><p class="estudio">NicoDiti</p>
+    <a class="steam" href="https://store.steampowered.com/app/3213800?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver MultiEnding Heroes en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>95,7</b> <i>puntos</i><span>100,0 % positivas · 86 reseñas · 9,7 h</span></p>
+</article></div></div>
+</section>
+<section class="escena terna" aria-labelledby="t2" data-sobre="2">
+  <header><p class="paso">Sobre 2 de 10</p><h2 id="t2">Joya escondida</h2><p>Mayor puntaje entre los que tienen de 10 a 29 reseñas: poca gente los jugó, casi todos los recomiendan.</p></header>
+  <div class="cuerpo"><div class="ternados n3" style="--n:3"><article class="juego" data-appid="4316280" data-nombre="APPLECALYPSE" data-estudio="Pupicrap"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4316280/1678513015/59f84ff0813900082f15cfc476259dc8648864cd/1769557979/hls_264_master.m3u8?t=1769558991" data-detalle="79,0 puntos · 95,7 % positivas · 23 reseñas · 2,6 h" data-anuncio="APPLECALYPSE, 79,0 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de APPLECALYPSE"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4316280/3db2156d64989c86c72aac49c6488d42b785aa0e/header.jpg?t=1796257070" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>APPLECALYPSE</h3><p class="estudio">Pupicrap</p>
+    <a class="steam" href="https://store.steampowered.com/app/4316280?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver APPLECALYPSE en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>79,0</b> <i>puntos</i><span>95,7 % positivas · 23 reseñas · 2,6 h</span></p>
+</article>
+<article class="juego gana" data-appid="3529090" data-nombre="Astra Bestiary" data-estudio="Bicho Feo"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3529090/1067493026/37b4380c3c0de7c9d3fc20a0207faa0f323519b3/1793734858/hls_264_master.m3u8?t=1793739216" data-detalle="82,3 puntos · 96,4 % positivas · 28 reseñas · 10,8 h" data-anuncio="Astra Bestiary, 82,3 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Astra Bestiary"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3529090/7073a54814c357cf42c389f812ff6455ba2f916a/header.jpg?t=1795691565" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Astra Bestiary</h3><p class="estudio">Bicho Feo</p>
+    <a class="steam" href="https://store.steampowered.com/app/3529090?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Astra Bestiary en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>82,3</b> <i>puntos</i><span>96,4 % positivas · 28 reseñas · 10,8 h</span></p>
+</article>
+<article class="juego" data-appid="3164070" data-nombre="Bros Survivors" data-estudio="Brotime Games"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3164070/57645552/54fee77df090a095e47bfeb01c2898aa36a658d1/1780677203/hls_264_master.m3u8?t=1780681723" data-detalle="81,6 puntos · 100,0 % positivas · 17 reseñas · 0,7 h" data-anuncio="Bros Survivors, 81,6 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Bros Survivors"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164070/0cdc171108a7ace13636fd4092475adf14a3b004/header.jpg?t=1796841885" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Bros Survivors</h3><p class="estudio">Brotime Games</p>
+    <a class="steam" href="https://store.steampowered.com/app/3164070?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Bros Survivors en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>81,6</b> <i>puntos</i><span>100,0 % positivas · 17 reseñas · 0,7 h</span></p>
+</article></div></div>
+</section>
+<section class="escena terna" aria-labelledby="t3" data-sobre="3">
+  <header><p class="paso">Sobre 3 de 10</p><h2 id="t3">Mejor debut</h2><p>Mayor puntaje entre los primeros juegos de un estudio: ninguno de sus autores tenía otro juego en Steam.</p></header>
+  <div class="cuerpo"><div class="ternados n3" style="--n:3"><article class="juego" data-appid="4560660" data-nombre="Eslabong" data-estudio="shirowita"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4560660/1656648998/c06fda26f55722ca305b3ae2da6c10bb6ce7e228/1792515425/hls_264_master.m3u8?t=1792515726" data-detalle="93,3 puntos · 94,4 % positivas · 1959 reseñas · 33,6 h" data-anuncio="Eslabong, 93,3 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Eslabong"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4560660/2f57705341159c9893b7626b1b9c55fa0562d4ed/header.jpg?t=1796425976" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Eslabong</h3><p class="estudio">shirowita</p>
+    <a class="steam" href="https://store.steampowered.com/app/4560660?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Eslabong en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>93,3</b> <i>puntos</i><span>94,4 % positivas · 1959 reseñas · 33,6 h</span></p>
+</article>
+<article class="juego gana" data-appid="3887470" data-nombre="Maid Cafe Coop" data-estudio="Aranclanos"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3887470/1302682988/a0d4a463d0a85a1b2dd78562eb87576e24b9b2b0/1785255776/hls_264_master.m3u8?t=1785258981" data-detalle="96,1 puntos · 99,3 % positivas · 143 reseñas · 7,0 h" data-anuncio="Maid Cafe Coop, 96,1 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Maid Cafe Coop"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3887470/639b8b2dd1890579edc9961ddbd470340854052d/header.jpg?t=1785258982" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Maid Cafe Coop</h3><p class="estudio">Aranclanos</p>
+    <a class="steam" href="https://store.steampowered.com/app/3887470?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Maid Cafe Coop en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>96,1</b> <i>puntos</i><span>99,3 % positivas · 143 reseñas · 7,0 h</span></p>
+</article>
+<article class="juego" data-appid="3275210" data-nombre="Pionero Capital" data-estudio="Metamodernity Games"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3275210/1534263989/64db8690c15f69d72ed6cd334c16e136a84ac7ae/1793310080/hls_264_master.m3u8?t=1794243504" data-detalle="93,7 puntos · 96,7 % positivas · 246 reseñas · 21,6 h" data-anuncio="Pionero Capital, 93,7 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Pionero Capital"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3275210/c4a0b91c0398e98e31bb3563d17165d079954a8d/header.jpg?t=1795324392" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Pionero Capital</h3><p class="estudio">Metamodernity Games</p>
+    <a class="steam" href="https://store.steampowered.com/app/3275210?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Pionero Capital en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>93,7</b> <i>puntos</i><span>96,7 % positivas · 246 reseñas · 21,6 h</span></p>
+</article></div></div>
+</section>
+<section class="escena terna" aria-labelledby="t4" data-sobre="4">
+  <header><p class="paso">Sobre 4 de 10</p><h2 id="t4">Mejor terror</h2><p>Mayor puntaje entre los que tienen Terror entre sus 5 etiquetas más votadas en Steam.</p></header>
+  <div class="cuerpo"><div class="ternados n3" style="--n:3"><article class="juego" data-appid="3987420" data-nombre="Buenos Aires Mirror Line" data-estudio="Luka Hizo Algo, Rafael Di Carlo"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3987420/900883175/e20e05e28fec232aa173a2674882fee60d4ac101/1766175286/hls_264_master.m3u8?t=1766175954" data-detalle="90,3 puntos · 96,1 % positivas · 102 reseñas · 1,8 h" data-anuncio="Buenos Aires Mirror Line, 90,3 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Buenos Aires Mirror Line"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3987420/3f8ea0186e80eea75a82ddece85bd932f40142d0/header.jpg?t=1782744090" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Buenos Aires Mirror Line</h3><p class="estudio">Luka Hizo Algo, Rafael Di Carlo</p>
+    <a class="steam" href="https://store.steampowered.com/app/3987420?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Buenos Aires Mirror Line en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>90,3</b> <i>puntos</i><span>96,1 % positivas · 102 reseñas · 1,8 h</span></p>
+</article>
+<article class="juego" data-appid="4568220" data-nombre="Panchofobia" data-estudio="Bajonero Noctambulo"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4568220/1821462722/dd5b1b2d5cefaa647c7c5cd640b7f3bd9596444a/1782627348/hls_264_master.m3u8?t=1782627809" data-detalle="89,9 puntos · 98,1 % positivas · 52 reseñas · 2,4 h" data-anuncio="Panchofobia, 89,9 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Panchofobia"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4568220/24f34f25934de47f6563409793d71ebb9ccbd34e/header.jpg?t=1792087231" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Panchofobia</h3><p class="estudio">Bajonero Noctambulo</p>
+    <a class="steam" href="https://store.steampowered.com/app/4568220?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Panchofobia en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>89,9</b> <i>puntos</i><span>98,1 % positivas · 52 reseñas · 2,4 h</span></p>
+</article>
+<article class="juego gana" data-appid="2121510" data-nombre="Tenebris Somnia" data-estudio="Andrés Borghi, Saibot Studios"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/2121510/1873458802/2e7c2ae13fb8f6e0f45afa717d4106075d815889/1792115908/hls_264_master.m3u8?t=1792175120" data-detalle="94,5 puntos · 95,5 % positivas · 2271 reseñas · 9,6 h" data-anuncio="Tenebris Somnia, 94,5 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Tenebris Somnia"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2121510/61f3fb4ddb5387876aa498f621386e1d4442c219/header.jpg?t=1795318091" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Tenebris Somnia</h3><p class="estudio">Andrés Borghi, Saibot Studios</p>
+    <a class="steam" href="https://store.steampowered.com/app/2121510?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Tenebris Somnia en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>94,5</b> <i>puntos</i><span>95,5 % positivas · 2271 reseñas · 9,6 h</span></p>
+</article></div></div>
+</section>
+<section class="escena terna" aria-labelledby="t5" data-sobre="5">
+  <header><p class="paso">Sobre 5 de 10</p><h2 id="t5">Mejor aventura</h2><p>Mayor puntaje entre los que Steam clasifica como Aventura.</p></header>
+  <div class="cuerpo"><div class="ternados n3" style="--n:3"><article class="juego" data-appid="1589570" data-nombre="Dunjungle" data-estudio="Bruno Bombardi"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/1589570/1085903551/62971ac76bd3240bdaf480358c34277da60fb055/1765387421/hls_264_master.m3u8?t=1765388351" data-detalle="95,1 puntos · 96,7 % positivas · 696 reseñas · 8,3 h" data-anuncio="Dunjungle, 95,1 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Dunjungle"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1589570/header.jpg?t=1796913306" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Dunjungle</h3><p class="estudio">Bruno Bombardi</p>
+    <a class="steam" href="https://store.steampowered.com/app/1589570?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Dunjungle en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>95,1</b> <i>puntos</i><span>96,7 % positivas · 696 reseñas · 8,3 h</span></p>
+</article>
+<article class="juego" data-appid="3215230" data-nombre="Go Slimey Go!" data-estudio="Tembac, Chabbie, Joacoyco, Toni Leys"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3215230/91665924/abd42f848bd30c2ec33c57dff8414ff6c0475307/1790703229/hls_264_master.m3u8?t=1790703933" data-detalle="95,1 puntos · 99,1 % positivas · 111 reseñas · 4,6 h" data-anuncio="Go Slimey Go!, 95,1 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Go Slimey Go!"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3215230/849a8150a1755df97843c023a6b2500f03a9679c/header.jpg?t=1796938604" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Go Slimey Go!</h3><p class="estudio">Tembac, Chabbie, Joacoyco, Toni Leys</p>
+    <a class="steam" href="https://store.steampowered.com/app/3215230?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Go Slimey Go! en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>95,1</b> <i>puntos</i><span>99,1 % positivas · 111 reseñas · 4,6 h</span></p>
+</article>
+<article class="juego gana" data-appid="3213800" data-nombre="MultiEnding Heroes" data-estudio="NicoDiti"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3213800/1207050676/6879ce1e48ef5f71771633f0cd1791f3124166ec/1768432623/hls_264_master.m3u8?t=1768453604" data-detalle="95,7 puntos · 100,0 % positivas · 86 reseñas · 9,7 h" data-anuncio="MultiEnding Heroes, 95,7 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de MultiEnding Heroes"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3213800/939f99dcfa3d70059abccd594c61b4fcaaa41105/header.jpg?t=1773241150" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>MultiEnding Heroes</h3><p class="estudio">NicoDiti</p>
+    <a class="steam" href="https://store.steampowered.com/app/3213800?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver MultiEnding Heroes en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>95,7</b> <i>puntos</i><span>100,0 % positivas · 86 reseñas · 9,7 h</span></p>
+</article></div></div>
+</section>
+<section class="escena terna" aria-labelledby="t6" data-sobre="6">
+  <header><p class="paso">Sobre 6 de 10</p><h2 id="t6">Mejor simulación</h2><p>Mayor puntaje entre los que Steam clasifica como Simulación.</p></header>
+  <div class="cuerpo"><div class="ternados n3" style="--n:3"><article class="juego" data-appid="4622330" data-nombre="CD Market - Music Label Sim" data-estudio="Lost Star Games"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4622330/255032018/6e22086175d457efb9973c43f3457652183bee4b/1783718288/hls_264_master.m3u8?t=1783723028" data-detalle="92,0 puntos · 96,5 % positivas · 141 reseñas · 25,9 h" data-anuncio="CD Market - Music Label Sim, 92,0 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de CD Market - Music Label Sim"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4622330/98e8399a39e32f64caf5e9ccd8ff1edf44e615a4/header.jpg?t=1796774038" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>CD Market - Music Label Sim</h3><p class="estudio">Lost Star Games</p>
+    <a class="steam" href="https://store.steampowered.com/app/4622330?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver CD Market - Music Label Sim en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>92,0</b> <i>puntos</i><span>96,5 % positivas · 141 reseñas · 25,9 h</span></p>
+</article>
+<article class="juego" data-appid="4560660" data-nombre="Eslabong" data-estudio="shirowita"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4560660/1656648998/c06fda26f55722ca305b3ae2da6c10bb6ce7e228/1792515425/hls_264_master.m3u8?t=1792515726" data-detalle="93,3 puntos · 94,4 % positivas · 1959 reseñas · 33,6 h" data-anuncio="Eslabong, 93,3 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Eslabong"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4560660/2f57705341159c9893b7626b1b9c55fa0562d4ed/header.jpg?t=1796425976" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Eslabong</h3><p class="estudio">shirowita</p>
+    <a class="steam" href="https://store.steampowered.com/app/4560660?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Eslabong en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>93,3</b> <i>puntos</i><span>94,4 % positivas · 1959 reseñas · 33,6 h</span></p>
+</article>
+<article class="juego gana" data-appid="3275210" data-nombre="Pionero Capital" data-estudio="Metamodernity Games"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3275210/1534263989/64db8690c15f69d72ed6cd334c16e136a84ac7ae/1793310080/hls_264_master.m3u8?t=1794243504" data-detalle="93,7 puntos · 96,7 % positivas · 246 reseñas · 21,6 h" data-anuncio="Pionero Capital, 93,7 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Pionero Capital"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3275210/c4a0b91c0398e98e31bb3563d17165d079954a8d/header.jpg?t=1795324392" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Pionero Capital</h3><p class="estudio">Metamodernity Games</p>
+    <a class="steam" href="https://store.steampowered.com/app/3275210?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Pionero Capital en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>93,7</b> <i>puntos</i><span>96,7 % positivas · 246 reseñas · 21,6 h</span></p>
+</article></div></div>
+</section>
+<section class="escena terna" aria-labelledby="t7" data-sobre="7">
+  <header><p class="paso">Sobre 7 de 10</p><h2 id="t7">Mejor rol</h2><p>Mayor puntaje entre los que Steam clasifica como Rol.</p></header>
+  <div class="cuerpo"><div class="ternados n3" style="--n:3"><article class="juego gana" data-appid="2276040" data-nombre="FROGGONIT" data-estudio="Fuz Games"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/2276040/949237213/c49a09ba6b909c95722d53e82cd74589d000f134/1771468397/hls_264_master.m3u8?t=1771469911" data-detalle="92,6 puntos · 100,0 % positivas · 48 reseñas · 5,9 h" data-anuncio="FROGGONIT, 92,6 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de FROGGONIT"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2276040/e123a8891b0a50e5c53c58cb641dc0c96f8b0f04/header.jpg?t=1796691080" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>FROGGONIT</h3><p class="estudio">Fuz Games</p>
+    <a class="steam" href="https://store.steampowered.com/app/2276040?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver FROGGONIT en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>92,6</b> <i>puntos</i><span>100,0 % positivas · 48 reseñas · 5,9 h</span></p>
+</article>
+<article class="juego" data-appid="2396200" data-nombre="Letalis" data-estudio="Monkiato"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/2396200/589209140/7f96ff19d1c12f8a6865d8c399c10e7fc53b8d06/1789252006/hls_264_master.m3u8?t=1789252547" data-detalle="91,1 puntos · 97,4 % positivas · 78 reseñas · 19,8 h" data-anuncio="Letalis, 91,1 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Letalis"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2396200/43f9fc71e4113ef90e987b84cd8e5ec97f4571ee/header.jpg?t=1789252548" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Letalis</h3><p class="estudio">Monkiato</p>
+    <a class="steam" href="https://store.steampowered.com/app/2396200?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Letalis en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>91,1</b> <i>puntos</i><span>97,4 % positivas · 78 reseñas · 19,8 h</span></p>
+</article>
+<article class="juego" data-appid="4187700" data-nombre="QSVT: ¡Que se vayan todos!" data-estudio="Sendero tecnológico"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4187700/1009624891/928a10d57f7f821d9b17675f697c27059d0a2653/1763333538/hls_264_master.m3u8?t=1763559326" data-detalle="80,6 puntos · 89,5 % positivas · 76 reseñas · 6,5 h" data-anuncio="QSVT: ¡Que se vayan todos!, 80,6 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de QSVT: ¡Que se vayan todos!"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4187700/79695282220010cacb3c23f226ce2d92744eb1b5/header.jpg?t=1766274992" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>QSVT: ¡Que se vayan todos!</h3><p class="estudio">Sendero tecnológico</p>
+    <a class="steam" href="https://store.steampowered.com/app/4187700?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver QSVT: ¡Que se vayan todos! en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>80,6</b> <i>puntos</i><span>89,5 % positivas · 76 reseñas · 6,5 h</span></p>
+</article></div></div>
+</section>
+<section class="escena terna" aria-labelledby="t8" data-sobre="8">
+  <header><p class="paso">Sobre 8 de 10</p><h2 id="t8">No lo podés soltar</h2><p>Más horas jugadas (mediana de quienes reseñaron), con 80 puntos o más.</p></header>
+  <div class="cuerpo"><div class="ternados n3" style="--n:3"><article class="juego" data-appid="4622330" data-nombre="CD Market - Music Label Sim" data-estudio="Lost Star Games"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4622330/255032018/6e22086175d457efb9973c43f3457652183bee4b/1783718288/hls_264_master.m3u8?t=1783723028" data-detalle="25,9 h horas de juego · 96,5 % positivas · 141 reseñas · 25,9 h" data-anuncio="CD Market - Music Label Sim, 25,9 h horas de juego">
+  <button class="foto" type="button" aria-label="Ver tráiler de CD Market - Music Label Sim"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4622330/98e8399a39e32f64caf5e9ccd8ff1edf44e615a4/header.jpg?t=1796774038" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>CD Market - Music Label Sim</h3><p class="estudio">Lost Star Games</p>
+    <a class="steam" href="https://store.steampowered.com/app/4622330?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver CD Market - Music Label Sim en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>25,9 h</b> <i>horas de juego</i><span>96,5 % positivas · 141 reseñas · 25,9 h</span></p>
+</article>
+<article class="juego gana" data-appid="4560660" data-nombre="Eslabong" data-estudio="shirowita"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4560660/1656648998/c06fda26f55722ca305b3ae2da6c10bb6ce7e228/1792515425/hls_264_master.m3u8?t=1792515726" data-detalle="33,6 h horas de juego · 94,4 % positivas · 1959 reseñas · 33,6 h" data-anuncio="Eslabong, 33,6 h horas de juego">
+  <button class="foto" type="button" aria-label="Ver tráiler de Eslabong"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4560660/2f57705341159c9893b7626b1b9c55fa0562d4ed/header.jpg?t=1796425976" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Eslabong</h3><p class="estudio">shirowita</p>
+    <a class="steam" href="https://store.steampowered.com/app/4560660?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Eslabong en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>33,6 h</b> <i>horas de juego</i><span>94,4 % positivas · 1959 reseñas · 33,6 h</span></p>
+</article>
+<article class="juego" data-appid="2396200" data-nombre="Letalis" data-estudio="Monkiato"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/2396200/589209140/7f96ff19d1c12f8a6865d8c399c10e7fc53b8d06/1789252006/hls_264_master.m3u8?t=1789252547" data-detalle="19,8 h horas de juego · 97,4 % positivas · 78 reseñas · 19,8 h" data-anuncio="Letalis, 19,8 h horas de juego">
+  <button class="foto" type="button" aria-label="Ver tráiler de Letalis"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2396200/43f9fc71e4113ef90e987b84cd8e5ec97f4571ee/header.jpg?t=1789252548" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Letalis</h3><p class="estudio">Monkiato</p>
+    <a class="steam" href="https://store.steampowered.com/app/2396200?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Letalis en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>19,8 h</b> <i>horas de juego</i><span>97,4 % positivas · 78 reseñas · 19,8 h</span></p>
+</article></div></div>
+</section>
+<section class="escena terna" aria-labelledby="t9" data-sobre="9">
+  <header><p class="paso">Sobre 9 de 10</p><h2 id="t9">Cortito y al pie</h2><p>Mayor puntaje entre los que se juegan en menos de 3 horas.</p></header>
+  <div class="cuerpo"><div class="ternados n3" style="--n:3"><article class="juego" data-appid="3987420" data-nombre="Buenos Aires Mirror Line" data-estudio="Luka Hizo Algo, Rafael Di Carlo"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/3987420/900883175/e20e05e28fec232aa173a2674882fee60d4ac101/1766175286/hls_264_master.m3u8?t=1766175954" data-detalle="90,3 puntos · 96,1 % positivas · 102 reseñas · 1,8 h" data-anuncio="Buenos Aires Mirror Line, 90,3 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Buenos Aires Mirror Line"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3987420/3f8ea0186e80eea75a82ddece85bd932f40142d0/header.jpg?t=1782744090" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Buenos Aires Mirror Line</h3><p class="estudio">Luka Hizo Algo, Rafael Di Carlo</p>
+    <a class="steam" href="https://store.steampowered.com/app/3987420?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Buenos Aires Mirror Line en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>90,3</b> <i>puntos</i><span>96,1 % positivas · 102 reseñas · 1,8 h</span></p>
+</article>
+<article class="juego" data-appid="4568220" data-nombre="Panchofobia" data-estudio="Bajonero Noctambulo"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4568220/1821462722/dd5b1b2d5cefaa647c7c5cd640b7f3bd9596444a/1782627348/hls_264_master.m3u8?t=1782627809" data-detalle="89,9 puntos · 98,1 % positivas · 52 reseñas · 2,4 h" data-anuncio="Panchofobia, 89,9 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de Panchofobia"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4568220/24f34f25934de47f6563409793d71ebb9ccbd34e/header.jpg?t=1792087231" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Panchofobia</h3><p class="estudio">Bajonero Noctambulo</p>
+    <a class="steam" href="https://store.steampowered.com/app/4568220?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Panchofobia en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>89,9</b> <i>puntos</i><span>98,1 % positivas · 52 reseñas · 2,4 h</span></p>
+</article>
+<article class="juego gana" data-appid="4581930" data-nombre="S.A.L.A.M.E." data-estudio="LTP Argentina"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4581930/828658655/bbdef49a56e92825bc668f3367672acb08fc19a6/1778709225/hls_264_master.m3u8?t=1778710748" data-detalle="91,0 puntos · 95,7 % positivas · 141 reseñas · 1,4 h" data-anuncio="S.A.L.A.M.E., 91,0 puntos">
+  <button class="foto" type="button" aria-label="Ver tráiler de S.A.L.A.M.E."><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4581930/352c18ad81b7d7b3d8a15b3c5fa41f76f0a23c16/header.jpg?t=1780959219" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>S.A.L.A.M.E.</h3><p class="estudio">LTP Argentina</p>
+    <a class="steam" href="https://store.steampowered.com/app/4581930?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver S.A.L.A.M.E. en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>91,0</b> <i>puntos</i><span>95,7 % positivas · 141 reseñas · 1,4 h</span></p>
+</article></div></div>
+</section>
+<section class="escena terna" aria-labelledby="t10" data-sobre="10">
+  <header><p class="paso">Sobre 10 de 10</p><h2 id="t10">El más jugado</h2><p>Más reseñas válidas de compradores, con 80 puntos o más.</p></header>
+  <div class="cuerpo"><div class="ternados n3" style="--n:3"><article class="juego" data-appid="2895680" data-nombre="Below, Rusted Gods" data-estudio="FromSouthGames"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/2895680/951206851/d4168758e03b357a90dcc5c75ab7c18c550c9aa9/1750951708/hls_264_master.m3u8?t=1748439498" data-detalle="413 reseñas válidas · 86,9 % positivas · 413 reseñas · 3,3 h" data-anuncio="Below, Rusted Gods, 413 reseñas válidas">
+  <button class="foto" type="button" aria-label="Ver tráiler de Below, Rusted Gods"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2895680/7136578c8c2876c7aa5e75d34543fc820787c61e/header.jpg?t=1785330035" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Below, Rusted Gods</h3><p class="estudio">FromSouthGames</p>
+    <a class="steam" href="https://store.steampowered.com/app/2895680?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Below, Rusted Gods en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>413</b> <i>reseñas válidas</i><span>86,9 % positivas · 413 reseñas · 3,3 h</span></p>
+</article>
+<article class="juego gana" data-appid="1589570" data-nombre="Dunjungle" data-estudio="Bruno Bombardi"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/1589570/1085903551/62971ac76bd3240bdaf480358c34277da60fb055/1765387421/hls_264_master.m3u8?t=1765388351" data-detalle="696 reseñas válidas · 96,7 % positivas · 696 reseñas · 8,3 h" data-anuncio="Dunjungle, 696 reseñas válidas">
+  <button class="foto" type="button" aria-label="Ver tráiler de Dunjungle"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1589570/header.jpg?t=1796913306" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>Dunjungle</h3><p class="estudio">Bruno Bombardi</p>
+    <a class="steam" href="https://store.steampowered.com/app/1589570?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver Dunjungle en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>696</b> <i>reseñas válidas</i><span>96,7 % positivas · 696 reseñas · 8,3 h</span></p>
+</article>
+<article class="juego" data-appid="4505150" data-nombre="THE WELL IS NOT EMPTY" data-estudio="tweakEra"
+  data-trailer="https://video.akamai.steamstatic.com/store_trailers/4505150/1454297591/e9fa05072c82834791dc559edbf5933b6ee77326/1788797798/hls_264_master.m3u8?t=1788798390" data-detalle="205 reseñas válidas · 90,2 % positivas · 205 reseñas · 2,3 h" data-anuncio="THE WELL IS NOT EMPTY, 205 reseñas válidas">
+  <button class="foto" type="button" aria-label="Ver tráiler de THE WELL IS NOT EMPTY"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4505150/36dad3028704c50f46a4a194d851ab5721fb58ef/header.jpg?t=1794877466" alt="" width="460" height="215"><span class="play" aria-hidden="true">▶ Tráiler</span></button>
+  <p class="premio">Ganador</p>
+  <div class="ficha"><h3>THE WELL IS NOT EMPTY</h3><p class="estudio">tweakEra</p>
+    <a class="steam" href="https://store.steampowered.com/app/4505150?utm_source=fichines&utm_campaign=2026&utm_content=tarjeta" target="_blank" rel="noopener" aria-label="Ver THE WELL IS NOT EMPTY en Steam, se abre en otra pestaña">Ver en Steam</a></div>
+  <p class="numeros"><b>205</b> <i>reseñas válidas</i><span>90,2 % positivas · 205 reseñas · 2,3 h</span></p>
+</article></div></div>
+</section>
+<section class="escena formula" aria-labelledby="tf">
+  <h2 id="tf">Cómo se elige</h2>
+  <p>No hay jurado ni voto. Los ganadores salen de una cuenta que cualquiera puede revisar y volver a correr.</p>
+  <ol>
+    <li>Entran los juegos argentinos que salieron en Steam entre el 1 de diciembre de 2025 y el 30 de noviembre de 2026. El que sale en diciembre compite el año siguiente.</li>
+    <li>Solo cuentan las reseñas de gente que compró el juego en Steam, no lo recibió gratis y no pidió reembolso, escritas hasta el 9 de diciembre.</li>
+    <li>El puntaje es un piso: con esas reseñas, casi seguro que al menos ese porcentaje de jugadores lo recomienda. Con pocas reseñas el piso baja: 10 de 10 no le gana a 480 de 500.</li>
+    <li>Hacen falta 30 reseñas válidas para competir. Con 10 a 29 se compite por Joya escondida.</li>
+    <li>Cada juego gana un solo premio: el que ya ganó un sobre no compite en los siguientes. Así suben al escenario más juegos distintos.</li>
+  </ol>
+  <p class="cierre"><a href="resultados.html">Todos los resultados y los 100 juegos</a><a class="kvo-firma" href="https://kvothesson.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20.2 7.2v9.6L12 21.5l-8.2-4.7V7.2z"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>hecho por Kvothesson</a></p>
+</section>
+</main>
+<p id="voz" class="solo-lector" role="status" aria-live="polite"></p>
+<nav class="pie" aria-label="Entrega"><button id="atras" type="button" aria-label="Sobre anterior">‹</button><button id="accion" type="button"></button></nav>
+<dialog class="cine" aria-labelledby="cine-t"><button class="cerrar" type="button" aria-label="Cerrar el tráiler">×</button>
+  <video controls playsinline aria-label="Tráiler"></video>
+  <h2 id="cine-t"></h2><p class="estudio"></p><p class="datos"></p><a class="steam" data-lugar="trailer" target="_blank" rel="noopener">Ver en Steam</a></dialog>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script>
+const METRICAS=document.documentElement.dataset.metricas;
+// Metricas anonimas: que sobre se abre, que trailer se mira y que juego se va a ver a Steam.
+// Sin cookies ni datos personales: un numero al azar que vive solo en esta pestaña.
+function medir(ev,datos){
+  if(!METRICAS)return;
+  try{
+    let id=sessionStorage.getItem('fichin'); if(!id){id=Math.random().toString(36).slice(2,12);sessionStorage.setItem('fichin',id);}
+    const de=new URLSearchParams(location.search).get('de')||(document.referrer?new URL(document.referrer).hostname:'');
+    navigator.sendBeacon(METRICAS+'/evento',JSON.stringify(Object.assign({ev,id,movil:matchMedia('(max-width:760px)').matches?1:0,origen:de},datos)));
+  }catch(e){}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.steam'); if(!a)return;
+  const j=a.closest('[data-appid]'); medir('steam',{appid:+(j?j.dataset.appid:a.dataset.appid),lugar:a.dataset.lugar||'tarjeta'});
+});
+medir('visita',{lugar:document.body.dataset.pagina});
+if(document.body.dataset.pagina==='entrega'){
+const escenas=[...document.querySelectorAll('.escena')], accion=document.getElementById('accion'), atras=document.getElementById('atras'), voz=document.getElementById('voz');
+let actual=0;
+// Mientras mirás una terna, baja el arranque de cada trailer en 480p (unos 700 KB por juego).
+// Queda en la memoria del navegador, asi al tocarlo empieza casi al instante.
+// Con ahorro de datos activado no se precarga nada.
+async function precargar(u){
+  const txt=async x=>(await fetch(x)).text(), m=await txt(u), L=m.split('\n');
+  let i=L.findIndex(l=>/RESOLUTION=\d+x480/.test(l)); if(i<0)i=L.findIndex(l=>l.startsWith('#EXT-X-STREAM-INF'));
+  const listas=i<0?[]:[new URL(L[i+1].trim(),u).href], a=m.match(/TYPE=AUDIO[^\n]*URI="([^"]+)"/);
+  if(a)listas.push(new URL(a[1],u).href);
+  await Promise.all(listas.map(async l=>{
+    const p=await txt(l), mapa=p.match(/#EXT-X-MAP:URI="([^"]+)"/), seg=p.split('\n').find(x=>x&&!x.startsWith('#'));
+    for(const x of [mapa&&mapa[1],seg]) if(x) await (await fetch(new URL(x.trim(),l).href)).arrayBuffer();
+  }));
+}
+async function precargarEscena(s){
+  if(navigator.connection&&navigator.connection.saveData)return;
+  for(const j of s.querySelectorAll('.juego')){
+    if(!j.dataset.trailer||j.dataset.listo)continue;
+    j.dataset.listo=1; try{await precargar(j.dataset.trailer);}catch(e){}
+  }
+}
+function mostrar(i,callado){
+  actual=i;
+  escenas.forEach((s,k)=>s.classList.toggle('activa',k===i));
+  const s=escenas[i], terna=s.classList.contains('terna'); atras.hidden=i===0;
+  precargarEscena(s);
+  accion.textContent = i===0 ? 'Empezar la entrega'
+    : terna ? (!s.classList.contains('abierta') ? 'Abrir el sobre' : escenas[i+1].classList.contains('terna') ? 'Siguiente sobre' : 'Cómo se elige')
+    : 'Volver al principio';
+  // El foco queda en el boton; el cambio de pantalla se le cuenta al lector de pantalla.
+  if(!callado) voz.textContent = terna
+    ? s.querySelector('.paso').textContent+': '+s.querySelector('h2').textContent+'. Ternados: '+[...s.querySelectorAll('.juego')].map(j=>j.dataset.nombre).join(', ')+'.'
+    : s.querySelector('h1,h2').textContent;
+  if(s.classList.contains('formula'))medir('fin',{});
+}
+accion.onclick=()=>{
+  const s=escenas[actual];
+  if(s.classList.contains('terna')&&!s.classList.contains('abierta')){
+    s.classList.add('abierta'); mostrar(actual,true);
+    voz.textContent='Ganador de '+s.querySelector('h2').textContent+': '+s.querySelector('.gana').dataset.anuncio+'.';
+    medir('sobre',{sobre:+s.dataset.sobre});
+  } else mostrar(actual+1<escenas.length?actual+1:0);
+};
+atras.onclick=()=>mostrar(actual-1);
+const cine=document.querySelector('.cine'), video=cine.querySelector('video'); let hls=null;
+document.querySelectorAll('.juego .foto').forEach(b=>b.onclick=()=>{
+  const j=b.closest('.juego'), u=j.dataset.trailer, a=cine.querySelector('a');
+  cine.querySelector('h2').textContent=j.dataset.nombre;
+  cine.querySelector('.estudio').textContent=j.dataset.estudio;
+  cine.querySelector('.datos').textContent=j.dataset.detalle;
+  a.href=j.querySelector('.steam').href.replace('utm_content=tarjeta','utm_content=trailer'); a.dataset.appid=j.dataset.appid;
+  a.setAttribute('aria-label','Ver '+j.dataset.nombre+' en Steam, se abre en otra pestaña');
+  cine.classList.toggle('revelado',j.closest('.terna').classList.contains('abierta'));
+  cine.showModal();   // el navegador encierra el foco adentro, cierra con Escape y lo devuelve al salir
+  medir('trailer',{appid:+j.dataset.appid});
+  if(!u)return;
+  // Primero el reproductor propio, que deja elegir la calidad; el del navegador queda para iPhone.
+  if(window.Hls&&Hls.isSupported()){
+    // Arranca en 480p (liviano, empieza rapido) y sube solo si la conexion da, con tope en 720p.
+    hls=new Hls({autoStartLoad:false,capLevelToPlayerSize:true,maxBufferLength:12});
+    hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+      const por=a=>hls.levels.findIndex(l=>l.height===a), i=por(480), tope=por(720);
+      if(tope>=0)hls.autoLevelCapping=tope;
+      hls.startLoad(-1); hls.nextLoadLevel=i<0?0:i;
+    });
+    hls.loadSource(u);hls.attachMedia(video);
+  } else if(video.canPlayType('application/vnd.apple.mpegurl')) video.src=u;
+  video.play().catch(()=>{});
+});
+cine.addEventListener('close',()=>{video.pause();if(hls){hls.destroy();hls=null;}video.removeAttribute('src');video.load();});
+cine.querySelector('.cerrar').onclick=()=>cine.close();
+cine.onclick=e=>{if(e.target===cine)cine.close();};
+addEventListener('keydown',e=>{
+  if(cine.open||e.target.closest('a,video'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();accion.click();}
+  else if(e.key==='ArrowLeft'&&actual>0)mostrar(actual-1);
+});
+mostrar(0,true);
+}
+</script>
+</body></html>

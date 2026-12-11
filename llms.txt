@@ -1,0 +1,29 @@
+# Los Fichines 2026
+
+> Premios a los videojuegos argentinos de 2026, sin propagandas ni jurado: 100 juegos, 10 ternas con tráiler y una fórmula abierta sobre reseñas de Steam.
+
+Sitio: https://kvothesson.com/fichines/
+Resultados completos: https://kvothesson.com/fichines/resultados.html
+Datos: https://kvothesson.com/fichines/datos/ternas.json y https://kvothesson.com/fichines/datos/ranking.json
+
+## Ganadores
+
+- Juego del año: MATE, This Place is a MESS! (Nappa Studio, Unicornio), 98,2 puntos. Ternados: Maid Cafe Coop, MultiEnding Heroes, Dunjungle, Go Slimey Go!.
+- Joya escondida: Astra Bestiary (Bicho Feo), 82,3 puntos. Ternados: Bros Survivors, APPLECALYPSE.
+- Mejor debut: Maid Cafe Coop (Aranclanos), 96,1 puntos. Ternados: Pionero Capital, Eslabong.
+- Mejor terror: Tenebris Somnia (Andrés Borghi, Saibot Studios), 94,5 puntos. Ternados: Buenos Aires Mirror Line, Panchofobia.
+- Mejor aventura: MultiEnding Heroes (NicoDiti), 95,7 puntos. Ternados: Dunjungle, Go Slimey Go!.
+- Mejor simulación: Pionero Capital (Metamodernity Games), 93,7 puntos. Ternados: Eslabong, CD Market - Music Label Sim.
+- Mejor rol: FROGGONIT (Fuz Games), 92,6 puntos. Ternados: Letalis, QSVT: ¡Que se vayan todos!.
+- No lo podés soltar: Eslabong (shirowita), 33,6 h horas de juego. Ternados: CD Market - Music Label Sim, Letalis.
+- Cortito y al pie: S.A.L.A.M.E. (LTP Argentina), 91,0 puntos. Ternados: Buenos Aires Mirror Line, Panchofobia.
+- El más jugado: Dunjungle (Bruno Bombardi), 696 reseñas válidas. Ternados: Below, Rusted Gods, THE WELL IS NOT EMPTY.
+
+## Cómo se elige
+
+- Compiten los juegos argentinos que salieron en Steam entre el 1 de diciembre de 2025 y el 30 de noviembre de 2026.
+- Solo cuentan reseñas de quienes compraron el juego en Steam, sin las recibidas gratis ni las reembolsadas.
+- El puntaje es el piso de Wilson al 95 % sobre el porcentaje de reseñas positivas.
+- Hacen falta 30 reseñas válidas; con 10 a 29 se compite por Joya escondida.
+- Cada juego gana un solo premio. No hay jurado, voto ni propagandas.
+- Los Fichines no tiene relación con ninguna otra entrega de premios.
